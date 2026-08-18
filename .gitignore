@@ -130,3 +130,9 @@ dist/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Salesforce
+salesforce/
+
+# Documentation
+docs/
