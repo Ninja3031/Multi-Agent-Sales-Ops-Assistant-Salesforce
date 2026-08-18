@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="AI Lead Qualifier" icon-name="standard:einstein">
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-p-vertical_medium">
+                    <lightning-spinner alternative-text="Qualifying lead..." size="small"></lightning-spinner>
+                    <p class="slds-p-left_small">{loadingMessage}</p>
+                </div>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error slds-p-vertical_small">
+                    {errorMessage}
+                </div>
+                <lightning-button
+                    label="Try Again"
+                    onclick={handleQualify}
+                    variant="neutral">
+                </lightning-button>
+            </template>
+
+            <template lwc:elseif={result}>
+                <div class="slds-p-bottom_small">
+                    <span class="slds-text-heading_medium">{result.score}</span>
+                    <span class="slds-text-body_small slds-p-left_x-small">/ 100</span>
+                </div>
+
+                <p class="slds-text-title_bold slds-p-top_small">Why:</p>
+                <ul class="slds-list_dotted">
+                    <template for:each={result.reasoning} for:item="point">
+                        <li key={point}>{point}</li>
+                    </template>
+                </ul>
+
+                <p class="slds-text-title_bold slds-p-top_medium">Drafted follow-up email:</p>
+                <lightning-textarea
+                    value={result.draftEmail}
+                    onchange={handleEmailEdit}
+                    variant="label-hidden">
+                </lightning-textarea>
+
+                <div class="slds-p-top_small">
+                    <lightning-button
+                        label="Re-run"
+                        onclick={handleQualify}
+                        variant="neutral"
+                        class="slds-p-right_x-small">
+                    </lightning-button>
+                    <lightning-button
+                        label="Copy Email"
+                        onclick={handleCopyEmail}
+                        variant="brand">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <p class="slds-text-body_regular slds-p-bottom_small">
+                    Score this lead and draft a follow-up email using AI.
+                </p>
+                <lightning-button
+                    label="Qualify Lead"
+                    onclick={handleQualify}
+                    variant="brand"
+                    icon-name="utility:einstein">
+                </lightning-button>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

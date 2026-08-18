@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+langgraph
+groq
+python-dotenv
